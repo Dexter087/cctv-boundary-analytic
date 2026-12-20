@@ -1,0 +1,10 @@
+{
+  "source": "MOT20-05-preview.mp4",
+  "frames_processed": 250,
+  "fps": 25.0,
+  "model": "runs\\person_detector\\conservative\\weights\\best.pt",
+  "tracked_alerts": 45,
+  "baseline_alerts": 150,
+  "elapsed_processing_s": 22.48,
+  "video": "runs\\external_tracking_fasttrack\\annotated_demo.mp4"
+}

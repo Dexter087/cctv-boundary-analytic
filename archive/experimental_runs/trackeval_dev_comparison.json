@@ -1,0 +1,56 @@
+{
+  "sequence": "MOT20-05",
+  "frames": 250,
+  "metric_implementation": "TrackEval 1.3.0",
+  "scope": "Person class only; raw published boxes; no distractor/ignore preprocessing; development diagnostic",
+  "runs": {
+    "ByteTrack buffer 30": {
+      "HOTA": 0.4718,
+      "DetA": 0.4174,
+      "AssA": 0.5372,
+      "IDF1": 0.6181,
+      "IDP": 0.7735,
+      "IDR": 0.5147,
+      "MOTA": 0.4756,
+      "IDSW": 245,
+      "ground_truth_boxes": 49254,
+      "predicted_boxes": 32779
+    },
+    "TrackTrack balanced": {
+      "HOTA": 0.4755,
+      "DetA": 0.3982,
+      "AssA": 0.5714,
+      "IDF1": 0.6176,
+      "IDP": 0.8166,
+      "IDR": 0.4966,
+      "MOTA": 0.4558,
+      "IDSW": 137,
+      "ground_truth_boxes": 49254,
+      "predicted_boxes": 29950
+    },
+    "FastTracker": {
+      "HOTA": 0.465,
+      "DetA": 0.4161,
+      "AssA": 0.5237,
+      "IDF1": 0.6029,
+      "IDP": 0.7551,
+      "IDR": 0.5018,
+      "MOTA": 0.4747,
+      "IDSW": 260,
+      "ground_truth_boxes": 49254,
+      "predicted_boxes": 32729
+    },
+    "BoT-SORT appearance": {
+      "HOTA": 0.425,
+      "DetA": 0.414,
+      "AssA": 0.4416,
+      "IDF1": 0.5311,
+      "IDP": 0.6656,
+      "IDR": 0.4418,
+      "MOTA": 0.4684,
+      "IDSW": 609,
+      "ground_truth_boxes": 49254,
+      "predicted_boxes": 32689
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "dataset": "MOT20-05, 133 evenly sampled frames, never used for training",
+  "pretrained": {
+    "metrics/precision(B)": 0.623468,
+    "metrics/recall(B)": 0.482873,
+    "metrics/mAP50(B)": 0.399697,
+    "metrics/mAP50-95(B)": 0.168652,
+    "fitness": 0.168652
+  },
+  "finetuned_12_epochs": {
+    "metrics/precision(B)": 0.245454,
+    "metrics/recall(B)": 0.368655,
+    "metrics/mAP50(B)": 0.156894,
+    "metrics/mAP50-95(B)": 0.04644,
+    "fitness": 0.04644
+  },
+  "conservative_4_epochs": {
+    "metrics/precision(B)": 0.748161,
+    "metrics/recall(B)": 0.689014,
+    "metrics/mAP50(B)": 0.681475,
+    "metrics/mAP50-95(B)": 0.375599,
+    "fitness": 0.375599
+  },
+  "role": "additional model-selection validation, not a final test"
+}

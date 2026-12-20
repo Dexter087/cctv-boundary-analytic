@@ -1,0 +1,15 @@
+{
+  "frames": 500,
+  "detections": 64430,
+  "stitches": 4,
+  "raw_alerts": 86,
+  "stitched_alerts": 86,
+  "settings": {
+    "max_gap": 15,
+    "zone": 90.0,
+    "min_similarity": 0.74,
+    "ambiguity_margin": 0.12,
+    "distance_height": 0.4,
+    "min_overlap": 0.3
+  }
+}

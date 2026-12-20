@@ -1,0 +1,862 @@
+{
+  "primary_time_tolerance_s": 0.5,
+  "sensitivity_time_tolerances_s": [
+    0.25,
+    1.0
+  ],
+  "spatial_tolerance_fraction_of_preview_width": {
+    "person": 0.04,
+    "vehicle": 0.08
+  },
+  "ignored_region_exclusions": {
+    "reference": 0,
+    "predictions": 0
+  },
+  "manually_excluded_reference_events": 17,
+  "processing_fps": 22.091956989831612,
+  "results": {
+    "0.25": {
+      "by_sequence": {
+        "MOT17-04": {
+          "tp": 12,
+          "fp": 5,
+          "fn": 5,
+          "precision": 0.7058823529411765,
+          "precision_95_wilson": [
+            0.4687,
+            0.8672
+          ],
+          "recall": 0.7058823529411765,
+          "recall_95_wilson": [
+            0.4687,
+            0.8672
+          ],
+          "f1": 0.7058823529411765,
+          "exposure_minutes": 0.5833333333333334,
+          "false_alerts_per_hour": 514.2857142857142,
+          "false_alerts_per_hour_95_poisson": [
+            166.98717155503755,
+            1200.1712995874748
+          ],
+          "alert_latency_s_median": 0.0,
+          "alert_latency_s_p95": 0.18130000000000146,
+          "excluded_alerts": 0
+        },
+        "MOT20-02": {
+          "tp": 38,
+          "fp": 171,
+          "fn": 143,
+          "precision": 0.18181818181818182,
+          "precision_95_wilson": [
+            0.1354,
+            0.2397
+          ],
+          "recall": 0.20994475138121546,
+          "recall_95_wilson": [
+            0.157,
+            0.275
+          ],
+          "f1": 0.19487179487179487,
+          "exposure_minutes": 1.8546666666666667,
+          "false_alerts_per_hour": 5531.991373112868,
+          "false_alerts_per_hour_95_poisson": [
+            4733.897572364515,
+            6426.114722582526
+          ],
+          "alert_latency_s_median": 0.0799999999999983,
+          "alert_latency_s_p95": 0.2199999999999999,
+          "excluded_alerts": 0
+        },
+        "MOT20-03": {
+          "tp": 27,
+          "fp": 66,
+          "fn": 334,
+          "precision": 0.2903225806451613,
+          "precision_95_wilson": [
+            0.2079,
+            0.3894
+          ],
+          "recall": 0.07479224376731301,
+          "recall_95_wilson": [
+            0.0519,
+            0.1066
+          ],
+          "f1": 0.11894273127753303,
+          "exposure_minutes": 1.6033333333333333,
+          "false_alerts_per_hour": 2469.8544698544697,
+          "false_alerts_per_hour_95_poisson": [
+            1910.1852680572622,
+            3142.260465623955
+          ],
+          "alert_latency_s_median": -0.11999999999999744,
+          "alert_latency_s_p95": 0.04799999999999957,
+          "excluded_alerts": 0
+        },
+        "MVI_40752": {
+          "tp": 97,
+          "fp": 1,
+          "fn": 81,
+          "precision": 0.9897959183673469,
+          "precision_95_wilson": [
+            0.9444,
+            0.9982
+          ],
+          "recall": 0.5449438202247191,
+          "recall_95_wilson": [
+            0.4716,
+            0.6164
+          ],
+          "f1": 0.7028985507246377,
+          "exposure_minutes": 1.35,
+          "false_alerts_per_hour": 44.44444444444444,
+          "false_alerts_per_hour_95_poisson": [
+            1.1252359104128835,
+            247.62859515283992
+          ],
+          "alert_latency_s_median": 0.024999999999991473,
+          "alert_latency_s_p95": 0.05919999999999702,
+          "excluded_alerts": 0
+        },
+        "MVI_63521": {
+          "tp": 84,
+          "fp": 11,
+          "fn": 0,
+          "precision": 0.8842105263157894,
+          "precision_95_wilson": [
+            0.8045,
+            0.9341
+          ],
+          "recall": 1.0,
+          "recall_95_wilson": [
+            0.9563,
+            1.0
+          ],
+          "f1": 0.9385474860335196,
+          "exposure_minutes": 1.37,
+          "false_alerts_per_hour": 481.75182481751824,
+          "false_alerts_per_hour_95_poisson": [
+            240.48877520745285,
+            861.9870881738082
+          ],
+          "alert_latency_s_median": 0.021000000000000796,
+          "alert_latency_s_p95": 0.04600000000000541,
+          "excluded_alerts": 0
+        },
+        "MVI_40243": {
+          "tp": 155,
+          "fp": 0,
+          "fn": 8,
+          "precision": 1.0,
+          "precision_95_wilson": [
+            0.9758,
+            1.0
+          ],
+          "recall": 0.950920245398773,
+          "recall_95_wilson": [
+            0.9062,
+            0.9749
+          ],
+          "f1": 0.9748427672955975,
+          "exposure_minutes": 0.8433333333333334,
+          "false_alerts_per_hour": 0.0,
+          "false_alerts_per_hour_95_poisson": [
+            0,
+            262.44992163656457
+          ],
+          "alert_latency_s_median": 0.019000000000000128,
+          "alert_latency_s_p95": 0.057299999999998956,
+          "excluded_alerts": 0
+        },
+        "MVI_40181": {
+          "tp": 67,
+          "fp": 6,
+          "fn": 13,
+          "precision": 0.9178082191780822,
+          "precision_95_wilson": [
+            0.8321,
+            0.9618
+          ],
+          "recall": 0.8375,
+          "recall_95_wilson": [
+            0.7416,
+            0.9025
+          ],
+          "f1": 0.8758169934640523,
+          "exposure_minutes": 1.1333333333333333,
+          "false_alerts_per_hour": 317.6470588235294,
+          "false_alerts_per_hour_95_poisson": [
+            116.57087224363327,
+            691.3839188392245
+          ],
+          "alert_latency_s_median": 0.02400000000000091,
+          "alert_latency_s_p95": 0.046999999999998286,
+          "excluded_alerts": 0
+        },
+        "MVI_40981": {
+          "tp": 115,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.9829059829059829,
+          "precision_95_wilson": [
+            0.9398,
+            0.9953
+          ],
+          "recall": 1.0,
+          "recall_95_wilson": [
+            0.9677,
+            1.0
+          ],
+          "f1": 0.9913793103448276,
+          "exposure_minutes": 1.3299999999999998,
+          "false_alerts_per_hour": 90.22556390977445,
+          "false_alerts_per_hour_95_poisson": [
+            10.926734370404436,
+            325.9257594461937
+          ],
+          "alert_latency_s_median": 0.045999999999999375,
+          "alert_latency_s_p95": 0.0826000000000004,
+          "excluded_alerts": 0
+        },
+        "MVI_63525": {
+          "tp": 29,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9666666666666667,
+          "precision_95_wilson": [
+            0.8333,
+            0.9941
+          ],
+          "recall": 0.9666666666666667,
+          "recall_95_wilson": [
+            0.8333,
+            0.9941
+          ],
+          "f1": 0.9666666666666667,
+          "exposure_minutes": 0.6566666666666666,
+          "false_alerts_per_hour": 91.37055837563452,
+          "false_alerts_per_hour_95_poisson": [
+            2.3133022523716638,
+            509.0841677000009
+          ],
+          "alert_latency_s_median": 0.03100000000000236,
+          "alert_latency_s_p95": 0.05700000000000073,
+          "excluded_alerts": 0
+        }
+      },
+      "by_class": {
+        "person": {
+          "tp": 77,
+          "fp": 242,
+          "fn": 482,
+          "precision": 0.2413793103448276,
+          "precision_95_wilson": [
+            0.1977,
+            0.2912
+          ],
+          "recall": 0.13774597495527727,
+          "recall_95_wilson": [
+            0.1116,
+            0.1688
+          ],
+          "f1": 0.17539863325740318,
+          "exposure_minutes": 4.041333333333333,
+          "false_alerts_per_hour": 3592.8736390630156,
+          "false_alerts_per_hour_95_poisson": [
+            3154.4247567113166,
+            4075.219372597887
+          ],
+          "alert_latency_s_median": 0.0,
+          "alert_latency_s_p95": 0.2040000000000021,
+          "excluded_alerts": 0
+        },
+        "vehicle": {
+          "tp": 547,
+          "fp": 21,
+          "fn": 103,
+          "precision": 0.9630281690140845,
+          "precision_95_wilson": [
+            0.9441,
+            0.9757
+          ],
+          "recall": 0.8415384615384616,
+          "recall_95_wilson": [
+            0.8115,
+            0.8676
+          ],
+          "f1": 0.8981937602627258,
+          "exposure_minutes": 6.683333333333334,
+          "false_alerts_per_hour": 188.5286783042394,
+          "false_alerts_per_hour_95_poisson": [
+            116.70222329843958,
+            288.18611133615025
+          ],
+          "alert_latency_s_median": 0.026000000000003354,
+          "alert_latency_s_p95": 0.0660000000000025,
+          "excluded_alerts": 0
+        }
+      }
+    },
+    "0.5": {
+      "by_sequence": {
+        "MOT17-04": {
+          "tp": 13,
+          "fp": 4,
+          "fn": 4,
+          "precision": 0.7647058823529411,
+          "precision_95_wilson": [
+            0.5274,
+            0.9044
+          ],
+          "recall": 0.7647058823529411,
+          "recall_95_wilson": [
+            0.5274,
+            0.9044
+          ],
+          "f1": 0.7647058823529411,
+          "exposure_minutes": 0.5833333333333334,
+          "false_alerts_per_hour": 411.42857142857144,
+          "false_alerts_per_hour_95_poisson": [
+            112.10043843013626,
+            1053.4205494700943
+          ],
+          "alert_latency_s_median": 0.0,
+          "alert_latency_s_p95": 0.17960000000000131,
+          "excluded_alerts": 0
+        },
+        "MOT20-02": {
+          "tp": 55,
+          "fp": 154,
+          "fn": 126,
+          "precision": 0.2631578947368421,
+          "precision_95_wilson": [
+            0.2081,
+            0.3267
+          ],
+          "recall": 0.30386740331491713,
+          "recall_95_wilson": [
+            0.2415,
+            0.3744
+          ],
+          "f1": 0.28205128205128205,
+          "exposure_minutes": 1.8546666666666667,
+          "false_alerts_per_hour": 4982.027318475916,
+          "false_alerts_per_hour_95_poisson": [
+            4226.248446353951,
+            5833.962821205496
+          ],
+          "alert_latency_s_median": 0.10000000000000853,
+          "alert_latency_s_p95": 0.41199999999999876,
+          "excluded_alerts": 0
+        },
+        "MOT20-03": {
+          "tp": 50,
+          "fp": 43,
+          "fn": 311,
+          "precision": 0.5376344086021505,
+          "precision_95_wilson": [
+            0.4368,
+            0.6355
+          ],
+          "recall": 0.13850415512465375,
+          "recall_95_wilson": [
+            0.1067,
+            0.178
+          ],
+          "f1": 0.22026431718061673,
+          "exposure_minutes": 1.6033333333333333,
+          "false_alerts_per_hour": 1609.147609147609,
+          "false_alerts_per_hour_95_poisson": [
+            1164.5481035663395,
+            2167.5112694114455
+          ],
+          "alert_latency_s_median": -0.2400000000000002,
+          "alert_latency_s_p95": -0.00700000000000002,
+          "excluded_alerts": 0
+        },
+        "MVI_40752": {
+          "tp": 97,
+          "fp": 1,
+          "fn": 81,
+          "precision": 0.9897959183673469,
+          "precision_95_wilson": [
+            0.9444,
+            0.9982
+          ],
+          "recall": 0.5449438202247191,
+          "recall_95_wilson": [
+            0.4716,
+            0.6164
+          ],
+          "f1": 0.7028985507246377,
+          "exposure_minutes": 1.35,
+          "false_alerts_per_hour": 44.44444444444444,
+          "false_alerts_per_hour_95_poisson": [
+            1.1252359104128835,
+            247.62859515283992
+          ],
+          "alert_latency_s_median": 0.024999999999991473,
+          "alert_latency_s_p95": 0.05919999999999702,
+          "excluded_alerts": 0
+        },
+        "MVI_63521": {
+          "tp": 84,
+          "fp": 11,
+          "fn": 0,
+          "precision": 0.8842105263157894,
+          "precision_95_wilson": [
+            0.8045,
+            0.9341
+          ],
+          "recall": 1.0,
+          "recall_95_wilson": [
+            0.9563,
+            1.0
+          ],
+          "f1": 0.9385474860335196,
+          "exposure_minutes": 1.37,
+          "false_alerts_per_hour": 481.75182481751824,
+          "false_alerts_per_hour_95_poisson": [
+            240.48877520745285,
+            861.9870881738082
+          ],
+          "alert_latency_s_median": 0.021000000000000796,
+          "alert_latency_s_p95": 0.04600000000000541,
+          "excluded_alerts": 0
+        },
+        "MVI_40243": {
+          "tp": 155,
+          "fp": 0,
+          "fn": 8,
+          "precision": 1.0,
+          "precision_95_wilson": [
+            0.9758,
+            1.0
+          ],
+          "recall": 0.950920245398773,
+          "recall_95_wilson": [
+            0.9062,
+            0.9749
+          ],
+          "f1": 0.9748427672955975,
+          "exposure_minutes": 0.8433333333333334,
+          "false_alerts_per_hour": 0.0,
+          "false_alerts_per_hour_95_poisson": [
+            0,
+            262.44992163656457
+          ],
+          "alert_latency_s_median": 0.019000000000000128,
+          "alert_latency_s_p95": 0.057299999999998956,
+          "excluded_alerts": 0
+        },
+        "MVI_40181": {
+          "tp": 68,
+          "fp": 5,
+          "fn": 12,
+          "precision": 0.9315068493150684,
+          "precision_95_wilson": [
+            0.8495,
+            0.9704
+          ],
+          "recall": 0.85,
+          "recall_95_wilson": [
+            0.7559,
+            0.9121
+          ],
+          "f1": 0.8888888888888888,
+          "exposure_minutes": 1.1333333333333333,
+          "false_alerts_per_hour": 264.70588235294116,
+          "false_alerts_per_hour_95_poisson": [
+            85.94927947685757,
+            617.7352277288472
+          ],
+          "alert_latency_s_median": 0.02400000000000002,
+          "alert_latency_s_p95": 0.046999999999998196,
+          "excluded_alerts": 0
+        },
+        "MVI_40981": {
+          "tp": 115,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.9829059829059829,
+          "precision_95_wilson": [
+            0.9398,
+            0.9953
+          ],
+          "recall": 1.0,
+          "recall_95_wilson": [
+            0.9677,
+            1.0
+          ],
+          "f1": 0.9913793103448276,
+          "exposure_minutes": 1.3299999999999998,
+          "false_alerts_per_hour": 90.22556390977445,
+          "false_alerts_per_hour_95_poisson": [
+            10.926734370404436,
+            325.9257594461937
+          ],
+          "alert_latency_s_median": 0.045999999999999375,
+          "alert_latency_s_p95": 0.0826000000000004,
+          "excluded_alerts": 0
+        },
+        "MVI_63525": {
+          "tp": 29,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9666666666666667,
+          "precision_95_wilson": [
+            0.8333,
+            0.9941
+          ],
+          "recall": 0.9666666666666667,
+          "recall_95_wilson": [
+            0.8333,
+            0.9941
+          ],
+          "f1": 0.9666666666666667,
+          "exposure_minutes": 0.6566666666666666,
+          "false_alerts_per_hour": 91.37055837563452,
+          "false_alerts_per_hour_95_poisson": [
+            2.3133022523716638,
+            509.0841677000009
+          ],
+          "alert_latency_s_median": 0.03100000000000236,
+          "alert_latency_s_p95": 0.05700000000000073,
+          "excluded_alerts": 0
+        }
+      },
+      "by_class": {
+        "person": {
+          "tp": 118,
+          "fp": 201,
+          "fn": 441,
+          "precision": 0.36990595611285265,
+          "precision_95_wilson": [
+            0.3188,
+            0.4241
+          ],
+          "recall": 0.2110912343470483,
+          "recall_95_wilson": [
+            0.1793,
+            0.2468
+          ],
+          "f1": 0.26879271070615035,
+          "exposure_minutes": 4.041333333333333,
+          "false_alerts_per_hour": 2984.1636423622567,
+          "false_alerts_per_hour_95_poisson": [
+            2585.854187714879,
+            3426.4590092870185
+          ],
+          "alert_latency_s_median": -0.0799999999999983,
+          "alert_latency_s_p95": 0.36,
+          "excluded_alerts": 0
+        },
+        "vehicle": {
+          "tp": 548,
+          "fp": 20,
+          "fn": 102,
+          "precision": 0.9647887323943662,
+          "precision_95_wilson": [
+            0.9462,
+            0.9771
+          ],
+          "recall": 0.8430769230769231,
+          "recall_95_wilson": [
+            0.8131,
+            0.869
+          ],
+          "f1": 0.8998357963875205,
+          "exposure_minutes": 6.683333333333334,
+          "false_alerts_per_hour": 179.5511221945137,
+          "false_alerts_per_hour_95_poisson": [
+            109.67449004352669,
+            277.3021457596722
+          ],
+          "alert_latency_s_median": 0.026000000000003354,
+          "alert_latency_s_p95": 0.0660000000000025,
+          "excluded_alerts": 0
+        }
+      }
+    },
+    "1.0": {
+      "by_sequence": {
+        "MOT17-04": {
+          "tp": 14,
+          "fp": 3,
+          "fn": 3,
+          "precision": 0.8235294117647058,
+          "precision_95_wilson": [
+            0.5897,
+            0.9381
+          ],
+          "recall": 0.8235294117647058,
+          "recall_95_wilson": [
+            0.5897,
+            0.9381
+          ],
+          "f1": 0.8235294117647058,
+          "exposure_minutes": 0.5833333333333334,
+          "false_alerts_per_hour": 308.57142857142856,
+          "false_alerts_per_hour_95_poisson": [
+            63.63484692640471,
+            901.7766586020675
+          ],
+          "alert_latency_s_median": 0.0,
+          "alert_latency_s_p95": 0.17790000000000122,
+          "excluded_alerts": 0
+        },
+        "MOT20-02": {
+          "tp": 65,
+          "fp": 143,
+          "fn": 116,
+          "precision": 0.3125,
+          "precision_95_wilson": [
+            0.2534,
+            0.3784
+          ],
+          "recall": 0.35911602209944754,
+          "recall_95_wilson": [
+            0.2928,
+            0.4313
+          ],
+          "f1": 0.3341902313624679,
+          "exposure_minutes": 1.8546666666666667,
+          "false_alerts_per_hour": 4626.1682242990655,
+          "false_alerts_per_hour_95_poisson": [
+            3899.0275920179456,
+            5449.55941231068
+          ],
+          "alert_latency_s_median": 0.1200000000000001,
+          "alert_latency_s_p95": 0.6879999999999984,
+          "excluded_alerts": 1
+        },
+        "MOT20-03": {
+          "tp": 61,
+          "fp": 32,
+          "fn": 300,
+          "precision": 0.6559139784946236,
+          "precision_95_wilson": [
+            0.5549,
+            0.7445
+          ],
+          "recall": 0.16897506925207756,
+          "recall_95_wilson": [
+            0.1339,
+            0.2111
+          ],
+          "f1": 0.2687224669603524,
+          "exposure_minutes": 1.6033333333333333,
+          "false_alerts_per_hour": 1197.5051975051974,
+          "false_alerts_per_hour_95_poisson": [
+            819.0926686135596,
+            1690.520036236109
+          ],
+          "alert_latency_s_median": -0.28000000000000114,
+          "alert_latency_s_p95": -0.03999999999999915,
+          "excluded_alerts": 0
+        },
+        "MVI_40752": {
+          "tp": 97,
+          "fp": 1,
+          "fn": 81,
+          "precision": 0.9897959183673469,
+          "precision_95_wilson": [
+            0.9444,
+            0.9982
+          ],
+          "recall": 0.5449438202247191,
+          "recall_95_wilson": [
+            0.4716,
+            0.6164
+          ],
+          "f1": 0.7028985507246377,
+          "exposure_minutes": 1.35,
+          "false_alerts_per_hour": 44.44444444444444,
+          "false_alerts_per_hour_95_poisson": [
+            1.1252359104128835,
+            247.62859515283992
+          ],
+          "alert_latency_s_median": 0.024999999999991473,
+          "alert_latency_s_p95": 0.05919999999999702,
+          "excluded_alerts": 0
+        },
+        "MVI_63521": {
+          "tp": 84,
+          "fp": 11,
+          "fn": 0,
+          "precision": 0.8842105263157894,
+          "precision_95_wilson": [
+            0.8045,
+            0.9341
+          ],
+          "recall": 1.0,
+          "recall_95_wilson": [
+            0.9563,
+            1.0
+          ],
+          "f1": 0.9385474860335196,
+          "exposure_minutes": 1.37,
+          "false_alerts_per_hour": 481.75182481751824,
+          "false_alerts_per_hour_95_poisson": [
+            240.48877520745285,
+            861.9870881738082
+          ],
+          "alert_latency_s_median": 0.021000000000000796,
+          "alert_latency_s_p95": 0.04600000000000541,
+          "excluded_alerts": 0
+        },
+        "MVI_40243": {
+          "tp": 155,
+          "fp": 0,
+          "fn": 8,
+          "precision": 1.0,
+          "precision_95_wilson": [
+            0.9758,
+            1.0
+          ],
+          "recall": 0.950920245398773,
+          "recall_95_wilson": [
+            0.9062,
+            0.9749
+          ],
+          "f1": 0.9748427672955975,
+          "exposure_minutes": 0.8433333333333334,
+          "false_alerts_per_hour": 0.0,
+          "false_alerts_per_hour_95_poisson": [
+            0,
+            262.44992163656457
+          ],
+          "alert_latency_s_median": 0.019000000000000128,
+          "alert_latency_s_p95": 0.057299999999998956,
+          "excluded_alerts": 0
+        },
+        "MVI_40181": {
+          "tp": 68,
+          "fp": 5,
+          "fn": 12,
+          "precision": 0.9315068493150684,
+          "precision_95_wilson": [
+            0.8495,
+            0.9704
+          ],
+          "recall": 0.85,
+          "recall_95_wilson": [
+            0.7559,
+            0.9121
+          ],
+          "f1": 0.8888888888888888,
+          "exposure_minutes": 1.1333333333333333,
+          "false_alerts_per_hour": 264.70588235294116,
+          "false_alerts_per_hour_95_poisson": [
+            85.94927947685757,
+            617.7352277288472
+          ],
+          "alert_latency_s_median": 0.02400000000000002,
+          "alert_latency_s_p95": 0.046999999999998196,
+          "excluded_alerts": 0
+        },
+        "MVI_40981": {
+          "tp": 115,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.9829059829059829,
+          "precision_95_wilson": [
+            0.9398,
+            0.9953
+          ],
+          "recall": 1.0,
+          "recall_95_wilson": [
+            0.9677,
+            1.0
+          ],
+          "f1": 0.9913793103448276,
+          "exposure_minutes": 1.3299999999999998,
+          "false_alerts_per_hour": 90.22556390977445,
+          "false_alerts_per_hour_95_poisson": [
+            10.926734370404436,
+            325.9257594461937
+          ],
+          "alert_latency_s_median": 0.045999999999999375,
+          "alert_latency_s_p95": 0.0826000000000004,
+          "excluded_alerts": 0
+        },
+        "MVI_63525": {
+          "tp": 29,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9666666666666667,
+          "precision_95_wilson": [
+            0.8333,
+            0.9941
+          ],
+          "recall": 0.9666666666666667,
+          "recall_95_wilson": [
+            0.8333,
+            0.9941
+          ],
+          "f1": 0.9666666666666667,
+          "exposure_minutes": 0.6566666666666666,
+          "false_alerts_per_hour": 91.37055837563452,
+          "false_alerts_per_hour_95_poisson": [
+            2.3133022523716638,
+            509.0841677000009
+          ],
+          "alert_latency_s_median": 0.03100000000000236,
+          "alert_latency_s_p95": 0.05700000000000073,
+          "excluded_alerts": 0
+        }
+      },
+      "by_class": {
+        "person": {
+          "tp": 140,
+          "fp": 178,
+          "fn": 419,
+          "precision": 0.44025157232704404,
+          "precision_95_wilson": [
+            0.3867,
+            0.4952
+          ],
+          "recall": 0.2504472271914132,
+          "recall_95_wilson": [
+            0.2163,
+            0.288
+          ],
+          "f1": 0.31927023945267957,
+          "exposure_minutes": 4.041333333333333,
+          "false_alerts_per_hour": 2642.6921807984163,
+          "false_alerts_per_hour_95_poisson": [
+            2268.713572563234,
+            3060.7195257659155
+          ],
+          "alert_latency_s_median": -0.11999999999999744,
+          "alert_latency_s_p95": 0.482999999999999,
+          "excluded_alerts": 1
+        },
+        "vehicle": {
+          "tp": 548,
+          "fp": 20,
+          "fn": 102,
+          "precision": 0.9647887323943662,
+          "precision_95_wilson": [
+            0.9462,
+            0.9771
+          ],
+          "recall": 0.8430769230769231,
+          "recall_95_wilson": [
+            0.8131,
+            0.869
+          ],
+          "f1": 0.8998357963875205,
+          "exposure_minutes": 6.683333333333334,
+          "false_alerts_per_hour": 179.5511221945137,
+          "false_alerts_per_hour_95_poisson": [
+            109.67449004352669,
+            277.3021457596722
+          ],
+          "alert_latency_s_median": 0.026000000000003354,
+          "alert_latency_s_p95": 0.0660000000000025,
+          "excluded_alerts": 0
+        }
+      }
+    }
+  }
+}

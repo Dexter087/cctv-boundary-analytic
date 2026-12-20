@@ -1,0 +1,10 @@
+{
+  "source": "MOT20-01-preview.mp4",
+  "frames_processed": 429,
+  "fps": 25.0,
+  "model": "yolo11n.pt",
+  "tracked_alerts": 11,
+  "baseline_alerts": 46,
+  "elapsed_processing_s": 7.27,
+  "video": "runs\\crowd_dev\\yolo11n_640_db5\\annotated_demo.mp4"
+}

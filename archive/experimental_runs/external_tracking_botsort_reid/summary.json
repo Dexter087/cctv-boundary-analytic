@@ -1,0 +1,10 @@
+{
+  "source": "MOT20-05-preview.mp4",
+  "frames_processed": 250,
+  "fps": 25.0,
+  "model": "runs\\person_detector\\conservative\\weights\\best.pt",
+  "tracked_alerts": 52,
+  "baseline_alerts": 172,
+  "elapsed_processing_s": 24.63,
+  "video": "runs\\external_tracking_botsort_reid\\annotated_demo.mp4"
+}

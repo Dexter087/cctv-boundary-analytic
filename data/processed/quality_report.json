@@ -1,0 +1,118 @@
+{
+  "MOT17-02": {
+    "frames": 600,
+    "missing_media_frames": 0,
+    "invalid_boxes": 0,
+    "clipped_boxes": 317,
+    "coordinate_scale": [
+      0.5,
+      0.5
+    ]
+  },
+  "MOT17-04": {
+    "frames": 1050,
+    "missing_media_frames": 0,
+    "invalid_boxes": 0,
+    "clipped_boxes": 12319,
+    "coordinate_scale": [
+      0.5,
+      0.5
+    ]
+  },
+  "MOT20-02": {
+    "frames": 2782,
+    "missing_media_frames": 0,
+    "invalid_boxes": 0,
+    "clipped_boxes": 4055,
+    "coordinate_scale": [
+      0.5,
+      0.5
+    ]
+  },
+  "MOT20-03": {
+    "frames": 2405,
+    "missing_media_frames": 0,
+    "invalid_boxes": 0,
+    "clipped_boxes": 10525,
+    "coordinate_scale": [
+      0.49957374254049447,
+      0.5
+    ]
+  },
+  "MVI_41063": {
+    "frames": 1505,
+    "missing_media_frames": 0,
+    "invalid_boxes": 0,
+    "clipped_boxes": 436,
+    "coordinate_scale": [
+      1,
+      1
+    ]
+  },
+  "MVI_40752": {
+    "frames": 2025,
+    "missing_media_frames": 0,
+    "invalid_boxes": 0,
+    "clipped_boxes": 1547,
+    "coordinate_scale": [
+      1,
+      1
+    ]
+  },
+  "MVI_63521": {
+    "frames": 2055,
+    "missing_media_frames": 0,
+    "invalid_boxes": 0,
+    "clipped_boxes": 2716,
+    "coordinate_scale": [
+      1,
+      1
+    ]
+  },
+  "MVI_40243": {
+    "frames": 1265,
+    "missing_media_frames": 0,
+    "invalid_boxes": 0,
+    "clipped_boxes": 878,
+    "coordinate_scale": [
+      1,
+      1
+    ]
+  },
+  "MVI_40181": {
+    "frames": 1700,
+    "missing_media_frames": 0,
+    "invalid_boxes": 0,
+    "clipped_boxes": 1027,
+    "coordinate_scale": [
+      1,
+      1
+    ]
+  },
+  "MVI_40981": {
+    "frames": 1995,
+    "missing_media_frames": 0,
+    "invalid_boxes": 0,
+    "clipped_boxes": 581,
+    "coordinate_scale": [
+      1,
+      1
+    ]
+  },
+  "MVI_63525": {
+    "frames": 985,
+    "missing_media_frames": 0,
+    "invalid_boxes": 0,
+    "clipped_boxes": 499,
+    "coordinate_scale": [
+      1,
+      1
+    ]
+  },
+  "totals": {
+    "sequences": 11,
+    "frames": 18367,
+    "boxes": 608017,
+    "event_candidates": 1394
+  }
+}

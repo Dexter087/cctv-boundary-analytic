@@ -1,0 +1,48 @@
+{
+  "scene": "MOT20-05",
+  "frames": 250,
+  "role": "model-selection diagnostic against provisional published tracks",
+  "reference_candidates": 52,
+  "crossing": {
+    "tp": 41,
+    "fp": 9,
+    "fn": 11,
+    "precision": 0.82,
+    "precision_95_wilson": [
+      0.692,
+      0.9023
+    ],
+    "recall": 0.7884615384615384,
+    "recall_95_wilson": [
+      0.6597,
+      0.8776
+    ],
+    "f1": 0.803921568627451,
+    "exposure_minutes": 0.16666666666666666,
+    "false_alerts_per_hour": 3240.0,
+    "false_alerts_per_hour_95_poisson": [
+      1481.5343150562,
+      6150.529242510899
+    ],
+    "alert_latency_s_median": 0.5730000000000004,
+    "alert_latency_s_p95": 1.6199999999999992
+  },
+  "identity": {
+    "ground_truth_boxes": 49254,
+    "predicted_boxes": 33066,
+    "matched_boxes_iou50": 28736,
+    "box_recall_iou50": 0.5834,
+    "identity_consistency_of_matches": 0.8804,
+    "diagnostic_identity_f1": 0.6146,
+    "matched_ground_truth_tracks": 259,
+    "id_switches_within_30_frames": 268,
+    "switches_by_gap": {
+      "1 frame": 94,
+      "2-5 frames": 68,
+      "6-30 frames": 106
+    },
+    "switches_within_90px_of_y400": 118,
+    "switches_per_1000_matches": 9.33
+  },
+  "alert_count": 50
+}

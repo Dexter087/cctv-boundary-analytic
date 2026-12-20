@@ -1,0 +1,22 @@
+{
+  "model": "yolo11n.pt",
+  "device": "0",
+  "image_size": 640,
+  "confidence": 0.25,
+  "sequences": null,
+  "max_frames": 0,
+  "output": "runs\\prototype_v1",
+  "selected_sequences": [
+    "MOT17-02",
+    "MOT17-04",
+    "MOT20-02",
+    "MOT20-03",
+    "MVI_41063",
+    "MVI_40752",
+    "MVI_63521",
+    "MVI_40243",
+    "MVI_40181",
+    "MVI_40981",
+    "MVI_63525"
+  ]
+}

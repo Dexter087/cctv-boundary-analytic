@@ -1,0 +1,22 @@
+{
+  "model": "yolo11n.pt",
+  "device": "0",
+  "image_size": 640,
+  "confidence": 0.25,
+  "tracker": "bytetrack.yaml",
+  "max_track_gap": 15,
+  "crowd_model": "runs/person_detector/conservative/weights/best.pt",
+  "crowd_tracker": null,
+  "crowd_image_size": 960,
+  "crowd_max_track_gap": 60,
+  "sequences": [
+    "MOT20-02",
+    "MOT20-03"
+  ],
+  "max_frames": 0,
+  "output": "runs\\person_conservative_buffer30",
+  "selected_sequences": [
+    "MOT20-02",
+    "MOT20-03"
+  ]
+}

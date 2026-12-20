@@ -1,0 +1,53 @@
+# Local environments, caches, and editor files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.log
+
+# Benchmark media and weights are obtained or produced locally
+/*.mp4
+/*.avi
+/*.jpg
+/*.zip
+*.pt
+*.onnx
+*.part
+/mot20_download_manifest.json
+/mot17_validation.json
+/detrac_validation.json
+/data/
+
+# Video and model outputs are generated locally. Selected result summaries
+# and lightweight metadata are explicitly tracked in the first commit.
+/runs/
+/exports/
+/outputs/
+
+# Review evidence and filled human review records are kept outside Git.
+/review_packet/
+/review_videos/
+/review_work/
+/review_materials/
+/review_events_gui.py
+
+# Keep historical experiment source; archived media and runs remain local.
+/archive/*
+!/archive/README.md
+!/archive/MOVE_MANIFEST.csv
+!/archive/experimental_code/
+/archive/experimental_code/build_report_docx.py
+/archive/experimental_code/build_speaker_notes_doc.py

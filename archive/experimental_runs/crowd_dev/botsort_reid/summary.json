@@ -1,0 +1,10 @@
+{
+  "source": "MOT20-01-preview.mp4",
+  "frames_processed": 429,
+  "fps": 25.0,
+  "model": "yolo11s.pt",
+  "tracked_alerts": 5,
+  "baseline_alerts": 78,
+  "elapsed_processing_s": 55.15,
+  "video": "runs\\crowd_dev\\botsort_reid\\annotated_demo.mp4"
+}

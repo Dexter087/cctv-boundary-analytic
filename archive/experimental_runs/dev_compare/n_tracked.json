@@ -1,0 +1,29 @@
+{
+  "status": "diagnostic_unreviewed_development",
+  "sequence": "MOT17-02",
+  "predictions": "runs\\prototype_v1\\tracked_alerts.csv",
+  "results": {
+    "tp": 8,
+    "fp": 1,
+    "fn": 8,
+    "precision": 0.8888888888888888,
+    "precision_95_wilson": [
+      0.565,
+      0.9801
+    ],
+    "recall": 0.5,
+    "recall_95_wilson": [
+      0.28,
+      0.72
+    ],
+    "f1": 0.64,
+    "exposure_minutes": 0.3333333333333333,
+    "false_alerts_per_hour": 180.0,
+    "false_alerts_per_hour_95_poisson": [
+      4.557205437172177,
+      1002.8958103690017
+    ],
+    "alert_latency_s_median": 0.4569999999999994,
+    "alert_latency_s_p95": 1.370899999999998
+  }
+}

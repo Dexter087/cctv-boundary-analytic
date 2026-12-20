@@ -1,0 +1,52 @@
+{
+  "selection_rule": "Choose by MOT17-09 validation, then examine unseen MOT17-11 and prior MOT20-05 crowd check before changing the selected model.",
+  "training": "Existing 300 frames plus 279 MOT17-05 frames; no MOT17-09, MOT17-11 or nine-sequence holdout training frames.",
+  "MOT17-09_validation": {
+    "selected": {
+      "metrics/precision(B)": 0.890149,
+      "metrics/recall(B)": 0.733352,
+      "metrics/mAP50(B)": 0.825524,
+      "metrics/mAP50-95(B)": 0.540602,
+      "fitness": 0.540602
+    },
+    "expanded": {
+      "metrics/precision(B)": 0.897002,
+      "metrics/recall(B)": 0.716514,
+      "metrics/mAP50(B)": 0.823795,
+      "metrics/mAP50-95(B)": 0.58087,
+      "fitness": 0.58087
+    }
+  },
+  "MOT17-11_fresh_test": {
+    "selected": {
+      "metrics/precision(B)": 0.915841,
+      "metrics/recall(B)": 0.670606,
+      "metrics/mAP50(B)": 0.781117,
+      "metrics/mAP50-95(B)": 0.534931,
+      "fitness": 0.534931
+    },
+    "expanded": {
+      "metrics/precision(B)": 0.912469,
+      "metrics/recall(B)": 0.677253,
+      "metrics/mAP50(B)": 0.776144,
+      "metrics/mAP50-95(B)": 0.560184,
+      "fitness": 0.560184
+    }
+  },
+  "MOT20-05_prior_check": {
+    "selected": {
+      "metrics/precision(B)": 0.748161,
+      "metrics/recall(B)": 0.689014,
+      "metrics/mAP50(B)": 0.681475,
+      "metrics/mAP50-95(B)": 0.375599,
+      "fitness": 0.375599
+    },
+    "expanded": {
+      "metrics/precision(B)": 0.750818,
+      "metrics/recall(B)": 0.687963,
+      "metrics/mAP50(B)": 0.682778,
+      "metrics/mAP50-95(B)": 0.368021,
+      "fitness": 0.368021
+    }
+  }
+}

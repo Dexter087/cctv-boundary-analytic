@@ -1,0 +1,11 @@
+{
+  "sequences": 11,
+  "frames": 18367,
+  "boxes": 608017,
+  "candidate_events": 1394,
+  "priority": {
+    "routine": 1283,
+    "high": 111
+  },
+  "all_checks_passed": true
+}

@@ -1,0 +1,8 @@
+{
+  "base": "runs\\prototype_v1",
+  "replacement": "runs\\person_conservative_buffer30",
+  "replaced_sequences": [
+    "MOT20-02",
+    "MOT20-03"
+  ]
+}

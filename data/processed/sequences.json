@@ -1,0 +1,112 @@
+[
+  {
+    "id": "MOT17-02",
+    "dataset": "MOT17",
+    "split": "development",
+    "condition": "day",
+    "fps": 30,
+    "line_axis": "x",
+    "line_value": 480,
+    "deadband": 20
+  },
+  {
+    "id": "MOT17-04",
+    "dataset": "MOT17",
+    "split": "holdout",
+    "condition": "night",
+    "fps": 30,
+    "line_axis": "y",
+    "line_value": 270,
+    "deadband": 20
+  },
+  {
+    "id": "MOT20-02",
+    "dataset": "MOT20",
+    "split": "holdout",
+    "condition": "indoor",
+    "fps": 25,
+    "line_axis": "y",
+    "line_value": 270,
+    "deadband": 20
+  },
+  {
+    "id": "MOT20-03",
+    "dataset": "MOT20",
+    "split": "holdout",
+    "condition": "night",
+    "fps": 25,
+    "line_axis": "y",
+    "line_value": 220,
+    "deadband": 12
+  },
+  {
+    "id": "MVI_41063",
+    "dataset": "UA-DETRAC",
+    "split": "development",
+    "condition": "sunny",
+    "fps": 25,
+    "line_axis": "x",
+    "line_value": 480,
+    "deadband": 20
+  },
+  {
+    "id": "MVI_40752",
+    "dataset": "UA-DETRAC",
+    "split": "holdout",
+    "condition": "night",
+    "fps": 25,
+    "line_axis": "x",
+    "line_value": 480,
+    "deadband": 20
+  },
+  {
+    "id": "MVI_63521",
+    "dataset": "UA-DETRAC",
+    "split": "holdout",
+    "condition": "rainy",
+    "fps": 25,
+    "line_axis": "y",
+    "line_value": 270,
+    "deadband": 20
+  },
+  {
+    "id": "MVI_40243",
+    "dataset": "UA-DETRAC",
+    "split": "holdout",
+    "condition": "cloudy",
+    "fps": 25,
+    "line_axis": "y",
+    "line_value": 270,
+    "deadband": 20
+  },
+  {
+    "id": "MVI_40181",
+    "dataset": "UA-DETRAC",
+    "split": "holdout",
+    "condition": "cloudy",
+    "fps": 25,
+    "line_axis": "x",
+    "line_value": 480,
+    "deadband": 20
+  },
+  {
+    "id": "MVI_40981",
+    "dataset": "UA-DETRAC",
+    "split": "holdout",
+    "condition": "night",
+    "fps": 25,
+    "line_axis": "y",
+    "line_value": 270,
+    "deadband": 20
+  },
+  {
+    "id": "MVI_63525",
+    "dataset": "UA-DETRAC",
+    "split": "holdout",
+    "condition": "rainy",
+    "fps": 25,
+    "line_axis": "y",
+    "line_value": 270,
+    "deadband": 20
+  }
+]

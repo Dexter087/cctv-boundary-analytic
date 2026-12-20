@@ -1,0 +1,29 @@
+{
+  "status": "diagnostic_unreviewed_development",
+  "sequence": "MOT17-02",
+  "predictions": "runs\\dev_person_yolo11s_960\\tracked_alerts.csv",
+  "results": {
+    "tp": 7,
+    "fp": 2,
+    "fn": 9,
+    "precision": 0.7777777777777778,
+    "precision_95_wilson": [
+      0.4526,
+      0.9368
+    ],
+    "recall": 0.4375,
+    "recall_95_wilson": [
+      0.231,
+      0.6682
+    ],
+    "f1": 0.56,
+    "exposure_minutes": 0.3333333333333333,
+    "false_alerts_per_hour": 360.0,
+    "false_alerts_per_hour_95_poisson": [
+      43.59767013791369,
+      1300.4437801903127
+    ],
+    "alert_latency_s_median": 0.4200000000000017,
+    "alert_latency_s_p95": 0.5598999999999986
+  }
+}
