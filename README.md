@@ -168,8 +168,11 @@ this does not require rerunning GPU inference:
 The final reference builder enforces the audit threshold. Final scores require
 completion of the expanded 998-candidate audit. See [EVALUATION_PROTOCOL.md](EVALUATION_PROTOCOL.md)
 for matching tolerances, excluded events, metrics, and the final scoring gate.
-The rendering scripts generate panel and video evidence locally for the separate
-review tool. Human review labels must be supplied by reviewers.
+The rendering scripts generate panel and video evidence locally for the
+[review tool](review_tool/README.md), a local web page for checking candidates,
+sampled windows and full videos and for filling in the workbook. The 211
+candidate decisions were recorded with it.
+Human review labels must be supplied by reviewers.
 
 ## Tests
 

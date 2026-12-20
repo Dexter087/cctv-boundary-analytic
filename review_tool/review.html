@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Crossing review</title>
+<style>
+:root{--bg:#15181d;--panel:#1e232a;--line:#2c333d;--text:#e6e9ee;--dim:#8a94a3;--acc:#3fb37f;--rej:#e5534b;--exc:#d4a72c;--miss:#b07cff;--focus:#5aa9ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.4 system-ui,Segoe UI,sans-serif;height:100vh;display:flex;flex-direction:column}
+button{font:inherit;color:var(--text);background:#2a313b;border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--focus)}
+button:disabled{opacity:.4;cursor:default}
+input,select,textarea{font:inherit;color:var(--text);background:#11141a;border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+kbd{font:12px ui-monospace,Consolas,monospace;background:#2a313b;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px}
+header{display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel)}
+header .tab{background:none;border-color:transparent}
+header .tab.on{background:#2a313b;border-color:var(--line)}
+header .sp{flex:1}
+#saveState{color:var(--dim);font-size:12px;min-width:150px;text-align:right}
+main{flex:1;display:flex;min-height:0}
+aside{width:260px;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+aside .filters{padding:8px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+aside .list{overflow:auto;flex:1}
+.item{padding:5px 10px;border-bottom:1px solid #1b2027;cursor:pointer;display:flex;gap:6px;align-items:center;font-size:13px}
+.item.cur{background:#26303c}
+.item .id{flex:1;font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.badge{font-size:11px;padding:1px 6px;border-radius:9px;background:#2a313b;color:var(--dim)}
+.b-accept{background:var(--acc);color:#05140d}.b-reject{background:var(--rej);color:#fff}.b-exclude{background:var(--exc);color:#1a1300}
+.b-high{color:#ffb070}.b-checked{background:var(--acc);color:#05140d}.b-missing_found{background:var(--miss);color:#fff}.b-yes{background:var(--acc);color:#05140d}
+section.view{flex:1;overflow:auto;padding:12px 16px;display:none}
+section.view.on{display:block}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:8px}
+.facts b{color:var(--dim);font-weight:500;margin-right:4px}
+.big{font-size:17px;font-weight:600}
+.panelimg{width:100%;max-height:24vh;object-fit:contain;background:#000;border-radius:6px;display:block}
+.vwrap{position:relative;overflow:hidden;background:#000;border-radius:6px;margin-top:8px;max-width:calc(46vh*1.7778)}
+.vinner{position:relative;transform-origin:50% 50%;transition:transform .15s}
+.vinner video,.vinner canvas{position:absolute;inset:0;width:100%;height:100%}
+.vctl{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap;color:var(--dim);font-size:13px}
+.vctl input[type=range]{flex:1;min-width:200px}
+.decide{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap}
+.decide button.d{font-size:15px;padding:8px 16px;font-weight:600}
+.decide button.d.on{outline:3px solid #fff}
+#bA{background:#1f4d38}#bR{background:#5a2422}#bX{background:#5a4712}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chips button{font-size:12px;padding:3px 8px}
+#notes{width:100%;margin-top:8px}
+.corr{display:none;gap:10px;align-items:center;margin-top:8px;padding:8px;border:1px dashed var(--line);border-radius:6px;flex-wrap:wrap}
+.corr.on{display:flex}
+.help{color:var(--dim);font-size:12px;margin-top:10px}
+.warn{color:#ffb070}
+.ok{color:var(--acc)}
+table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;font-size:13px}
+.cov{height:10px;background:#2a313b;border-radius:5px;overflow:hidden;display:flex;margin-top:6px}
+.cov i{flex:1}
+.cov i.y{background:var(--acc)}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center}
+.modal.on{display:flex}
+.modal .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;width:420px;display:grid;gap:8px}
+.box label{display:grid;gap:3px;color:var(--dim);font-size:12px}
+.fq{display:grid;grid-template-columns:1fr 34px 150px;gap:6px;align-items:center}
+.fq .qb{border:1px solid var(--focus);border-radius:6px;padding:6px 8px;background:#1a2330}
+.fq .no{color:var(--rej);font-size:11px;font-weight:600;text-align:center}
+.fq .out{border-radius:6px;padding:5px 7px;font-size:12px}
+.out.rej{background:#3a1f1e;border:1px solid var(--rej)}.out.exc{background:#3a3112;border:1px solid var(--exc)}
+.out.acc{background:#173a2a;border:1px solid var(--acc)}.out.mix{background:#2a2433;border:1px solid var(--miss)}
+.yes{color:var(--acc);font-size:11px;font-weight:600;padding:2px 0 2px 40px}
+#rules{position:fixed;top:0;right:0;bottom:0;width:480px;background:var(--panel);border-left:1px solid var(--line);padding:14px 18px;overflow:auto;display:none;z-index:5;font-size:13px}
+#rules.on{display:block}
+#rules h3{margin:14px 0 4px;font-size:14px}
+#rules table td{padding:3px 5px;vertical-align:top}
+#rules pre{font-size:12px;margin:6px 0}
+pre{white-space:pre-wrap;background:#11141a;padding:10px;border-radius:6px}
+</style>
+</head>
+<body>
+<header>
+  <span class="big">Crossing review</span>
+  <button class="tab on" data-v="events">Events <span id="cEv" class="badge"></span></button>
+  <button class="tab" data-v="scan">Windows &amp; video scans <span id="cScan" class="badge"></span></button>
+  <button class="tab" data-v="missed">Missed events <span id="cMiss" class="badge"></span></button>
+  <button class="tab" data-v="finish">Finish</button>
+  <span class="sp"></span>
+  <label>Reviewer <input id="reviewer" placeholder="your name" size="14"></label>
+  <span id="saveState"></span>
+  <button id="rulesBtn"><kbd>H</kbd> How to check</button>
+  <button id="toExcel" title="Writes into Crossing_Event_Review.xlsx (backup made first). Close the file in Excel first.">Save to Excel</button>
+</header>
+<main>
+  <aside id="side">
+    <div class="filters">
+      <select id="fShow"><option value="pending">Pending</option><option value="all">All</option><option value="done">Done</option><option value="high">High priority</option><option value="note">Reject/Exclude</option></select>
+      <select id="fSeq"><option value="">All sequences</option></select>
+    </div>
+    <div class="list" id="list"></div>
+  </aside>
+
+  <section class="view on" id="v-events">
+    <div class="facts" id="facts"></div>
+    <img class="panelimg" id="panel" alt="Three-frame panel for this candidate">
+    <div class="vwrap" id="evWrap"><div class="vinner" id="evInner"><video id="evVid" muted playsinline preload="auto"></video><canvas id="evCan"></canvas></div></div>
+    <div class="vctl"><span id="evTime">–</span><span id="evNote"></span></div>
+    <div class="decide">
+      <button class="d" id="bA"><kbd>A</kbd> Accept</button>
+      <button class="d" id="bR"><kbd>R</kbd> Reject</button>
+      <button class="d" id="bX"><kbd>X</kbd> Exclude</button>
+      <button id="bC"><kbd>C</kbd> Correct time / position / direction</button>
+      <button id="bClear">Clear</button>
+      <span class="sp"></span>
+      <button id="bPrev"><kbd>K</kbd> Prev</button><button id="bNext"><kbd>J</kbd> / <kbd>Enter</kbd> Next</button>
+    </div>
+    <div class="corr" id="corr">
+      <label>Corrected time (s) <input id="cTime" size="7"></label><button id="cUseT"><kbd>T</kbd> use video time</button>
+      <label>Corrected coordinate (px) <input id="cCoord" size="7"></label><span class="help" style="margin:0">or click the crossing point on the video</span>
+      <label>Corrected direction <select id="cDir"><option value="">(unchanged)</option><option>-1 to 1</option><option>1 to -1</option></select></label>
+    </div>
+    <div class="chips" id="chips"></div>
+    <textarea id="notes" rows="2" placeholder="Notes (needed for reject / exclude). Keys 1–8 add the quick notes above."></textarea>
+    <div class="help">
+      <kbd>Space</kbd> play/pause · <kbd>,</kbd> <kbd>.</kbd> one frame back/forward · <kbd>S</kbd> speed · <kbd>L</kbd> loop on/off · <kbd>Z</kbd> zoom on crossing point · <kbd>G</kbd> go to crossing time · <kbd>N</kbd> type a note · <kbd>Esc</kbd> leave text box<br>
+      Fast: <kbd>A</kbd> accept = next. <kbd>R</kbd>/<kbd>X</kbd> then a number <kbd>1</kbd>–<kbd>8</kbd> = note + next. Own note: <kbd>R</kbd>/<kbd>X</kbd>, <kbd>N</kbd>, type, <kbd>Enter</kbd>. Vehicles start at 1×, people at 0.5×.<br>
+      Video loops 2 s either side of the crossing. Dashed lines = deadband edges. Ring = fixed point where the candidate says the feet/wheels cross the line (it does not move or follow anyone); it turns white at the crossing time.
+    </div>
+  </section>
+
+  <section class="view" id="v-scan">
+    <div class="facts" id="sFacts"></div>
+    <div id="sWindows" class="decide"></div>
+    <div class="vwrap" id="sWrap"><div class="vinner" id="sInner"><video id="sVid" muted playsinline preload="auto"></video><canvas id="sCan"></canvas></div></div>
+    <div class="vctl">
+      <button id="sPlay"><kbd>Space</kbd> Play</button>
+      <input type="range" id="sSeek" min="0" max="100" step="0.04" value="0">
+      <span id="sTime">0.00 s</span><span id="sSpeed">1×</span>
+    </div>
+    <div class="cov" id="sCov"></div>
+    <div class="decide">
+      <button id="sDone">Mark full scan complete</button>
+      <span id="sCovTxt" class="help" style="margin:0"></span>
+    </div>
+    <input id="sNotes" style="width:100%;margin-top:8px" placeholder="Scan notes (optional, e.g. ignored-region crossings seen)">
+    <div class="help">
+      Ringed objects are already in the candidate list (green accepted, red rejected, yellow excluded, grey not decided yet, purple = missed events you added).
+      Your job here: watch the line. When something crosses it <b>without a ring</b>, pause and <b>click its feet/wheels on the video</b> to log a missed event.<br>
+      <kbd>Space</kbd> play/pause · <kbd>←</kbd> <kbd>→</kbd> 2 s · <kbd>,</kbd> <kbd>.</kbd> one frame · <kbd>S</kbd> speed · <kbd>Z</kbd> zoom on the line centre. Watched seconds turn green in the bar.
+    </div>
+  </section>
+
+  <section class="view" id="v-missed">
+    <p class="help">Every crossing you logged that is not in the candidate list. Edit here or delete. Click a time to jump to it.</p>
+    <table><thead><tr><th>ID</th><th>Sequence</th><th>Time (s)</th><th>Coordinate</th><th>Class</th><th>Direction</th><th>Evidence / notes</th><th></th></tr></thead><tbody id="mBody"></tbody></table>
+  </section>
+
+  <section class="view" id="v-finish">
+    <div id="fin"></div>
+  </section>
+</main>
+
+<div id="rules">
+  <div class="decide" style="margin-top:0"><span class="big">How to check an event</span><span class="sp" style="flex:1"></span><button id="rulesClose"><kbd>H</kbd> Close</button></div>
+  <div class="help" style="margin:4px 0 8px">Start at the top. YES = go down. NO = stop at the box on the right.</div>
+  <div class="fq"><div class="qb"><b>1.</b> Press <kbd>G</kbd>. Is a person / vehicle inside the white ring?</div><div class="no">NO &rarr;</div><div class="out rej"><b>R</b>, <kbd>N</kbd>, type "no object at crossing point", <kbd>Enter</kbd></div></div>
+  <div class="yes">&darr; YES</div>
+  <div class="fq"><div class="qb"><b>2.</b> Is it the right type (class shown at the top)?</div><div class="no">NO &rarr;</div><div class="out rej"><b>R</b> + <kbd>7</kbd></div></div>
+  <div class="yes">&darr; YES</div>
+  <div class="fq"><div class="qb"><b>3.</b> Can you clearly see its shoes / wheels near the line?</div><div class="no">NO &rarr;</div><div class="out exc"><b>X</b> + <kbd>4</kbd> hidden / <kbd>5</kbd> dark / <kbd>6</kbd> cut off</div></div>
+  <div class="yes">&darr; YES</div>
+  <div class="fq"><div class="qb"><b>4.</b> Look at the <b>panel image</b> (top). Is the <b>red box</b> on the <b>same</b> person / vehicle in all 3 frames? (No box in a frame &rarr; follow the ring person in the video instead.)</div><div class="no">NO &rarr;</div><div class="out rej"><b>R</b> + <kbd>1</kbd></div></div>
+  <div class="yes">&darr; YES</div>
+  <div class="fq"><div class="qb"><b>5.</b> Press <kbd>Space</kbd>, follow <b>that same person</b> in the video. <b>Before</b>: shoes clearly beyond the <b>start</b> dashed line?</div><div class="no">NO &rarr;</div><div class="out mix">Press <kbd>,</kbd> / <kbd>L</kbd> and look earlier.<br>Hidden earlier &rarr; <b>X</b> + <kbd>4</kbd><br>Really starts inside &rarr; <b>R</b> + <kbd>8</kbd></div></div>
+  <div class="yes">&darr; YES</div>
+  <div class="fq"><div class="qb"><b>6.</b> <b>After</b>: are the shoes clearly beyond the <b>other</b> dashed line?</div><div class="no">NO &rarr;</div><div class="out mix">Press <kbd>L</kbd>, watch longer.<br>Gets beyond later &rarr; YES<br>Turns back &rarr; <b>R</b> + <kbd>3</kbd><br>Stops inside &rarr; <b>R</b> + <kbd>8</kbd><br>Disappears &rarr; <b>X</b> + <kbd>4</kbd></div></div>
+  <div class="yes">&darr; YES</div>
+  <div class="fq"><div class="qb"><b>7.</b> Does it move in the direction shown at the top?</div><div class="no">NO &rarr;</div><div class="out acc"><b>A</b>, then <kbd>C</kbd> &rarr; set corrected direction</div></div>
+  <div class="yes">&darr; YES</div>
+  <div class="fq"><div class="qb out acc" style="grid-column:1/4;text-align:center"><b>A</b> &mdash; accept (moves to next event)</div></div>
+  <pre>  - - - - - - - -   dashed edge (start side)
+  ═══════════════   yellow line
+  - - - - - - - -   dashed edge (other side)
+ "clearly beyond" = shoes fully past the dashed line,
+ not on it, not between dash and yellow</pre>
+  <h3>Other cases</h3>
+  <table>
+   <tr><td>Crosses, comes back, crosses again</td><td>Judge only the crossing at this row's time</td></tr>
+   <tr><td>Ring a bit off in time / place</td><td>Still <b>A</b>. Fix only if clearly wrong (&gt;0.5 s or far): <kbd>C</kbd>, <kbd>T</kbd>, click</td></tr>
+   <tr><td>Stuck &gt; 30 s</td><td><b>X</b> + write why. Never guess</td></tr>
+  </table>
+  <h3>Rules</h3>Watch shoes / wheels, never head. Both dashed lines must be passed. Unsure &rarr; exclude with reason, never guess. Most rows are accept.
+  <h3>Keys</h3><kbd>Space</kbd> play · <kbd>,</kbd> <kbd>.</kbd> frame · <kbd>Z</kbd> zoom · <kbd>S</kbd> speed · <kbd>L</kbd> loop · <kbd>G</kbd> crossing time · <kbd>1</kbd>–<kbd>8</kbd> note + next (after R/X) · <kbd>N</kbd> type note · <kbd>Enter</kbd> next
+</div>
+<div class="modal" id="mModal"><div class="box">
+  <div class="big">Log missed crossing</div>
+  <label>Sequence <input id="mSeq" disabled></label>
+  <label>Time (s) <input id="mT"></label>
+  <label>Coordinate along the line (px) <input id="mCoord"></label>
+  <label>Class <select id="mCls"><option>person</option><option>vehicle</option></select></label>
+  <label>Direction <select id="mDir"><option value="">choose…</option><option value="-1 to 1" id="mD1"></option><option value="1 to -1" id="mD2"></option></select></label>
+  <label>Evidence / notes <input id="mNotes" placeholder="e.g. man in red coat, no track box, crosses at 35.2 s"></label>
+  <div class="decide"><button id="mSave">Save</button><button id="mCancel">Cancel</button></div>
+</div></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const NOTES = ["box jumps to a different person at the line", "stays on one side, only box jitter across line",
+  "turns back before reaching the other side", "hidden behind other people / object at the crossing",
+  "too dark / blurred to see the crossing", "cut off at frame edge at the crossing", "wrong class (not person/vehicle)",
+  "starts or ends inside the deadband (not clearly beyond a dashed line)"];
+$("rulesBtn").onclick = $("rulesClose").onclick = () => $("rules").classList.toggle("on");
+let D, S, seqs = {}, cur = 0, order = [], dirty = 0;
+
+// ---------- data / saving ----------
+async function load() {
+  D = await (await fetch("/api/data")).json();
+  S = D.state;
+  S.events ??= {}; S.windows ??= {}; S.scans ??= {}; S.missed ??= [];
+  D.sequences.forEach(s => seqs[s.id] = s);
+  $("reviewer").value = S.reviewer || "";
+  [...new Set(D.events.map(e => e.seq))].forEach(s => $("fSeq").add(new Option(s, s)));
+  NOTES.forEach((n, i) => { const b = document.createElement("button"); b.textContent = `${i + 1} ${n}`; b.onclick = () => addNote(i); $("chips").append(b); });
+  buildList();
+  const firstPending = order.findIndex(i => !dec(D.events[i]));
+  show(firstPending >= 0 ? firstPending : 0);
+  counts();
+}
+let saveT;
+function save() {
+  dirty++; counts();
+  $("saveState").textContent = "saving…";
+  clearTimeout(saveT);
+  saveT = setTimeout(async () => {
+    try { await fetch("/api/save", {method: "POST", body: JSON.stringify(S)}); $("saveState").textContent = `saved · ${dirty} change(s) not in Excel yet`; }
+    catch { $("saveState").innerHTML = '<span class="warn">NOT SAVED – is the server window open?</span>'; }
+  }, 300);
+}
+$("toExcel").onclick = async () => {
+  $("saveState").textContent = "writing Excel…";
+  const r = await (await fetch("/api/excel", {method: "POST", body: JSON.stringify(S)})).json();
+  if (!r.ok) { $("saveState").innerHTML = `<span class="warn">${r.error}</span>`; alert(r.error); return; }
+  dirty = 0;
+  $("saveState").innerHTML = `<span class="ok">Excel saved ${new Date().toLocaleTimeString()}</span>`;
+  if ($("v-finish").classList.contains("on")) finish(r.problems);
+};
+$("reviewer").oninput = e => { S.reviewer = e.target.value.trim(); save(); };
+
+// ---------- events ----------
+const ev = () => D.events[order[cur]];
+const st = e => S.events[e.id] ??= {};
+const dec = e => e.protected ? "exclude" : (S.events[e.id] || {}).decision;
+const fps = seq => seqs[seq].fps;
+function dirText(e, d) {
+  d = d || e.dir;
+  const v = seqs[e.seq].line_axis === "x";
+  return d === "-1 to 1" ? (v ? "left → right" : "top → bottom") : (v ? "right → left" : "bottom → top");
+}
+function buildList() {
+  const f = $("fShow").value, sq = $("fSeq").value, keep = ev() && ev().id;
+  order = D.events.map((e, i) => i).filter(i => {
+    const e = D.events[i], d = dec(e);
+    if (sq && e.seq !== sq) return false;
+    if (f === "pending") return !d || (keep === e.id);
+    if (f === "done") return !!d && !e.protected;
+    if (f === "high") return e.priority === "high";
+    if (f === "note") return d === "reject" || (d === "exclude" && !e.protected);
+    return true;
+  });
+  $("list").innerHTML = order.map((i, k) => {
+    const e = D.events[i], d = dec(e);
+    return `<div class="item" data-k="${k}"><span class="id">${e.id}</span>${e.priority === "high" ? '<span class="badge b-high">high</span>' : ""}${d ? `<span class="badge b-${d}">${e.protected ? "pre-excl" : d}</span>` : ""}</div>`;
+  }).join("") || '<p class="help" style="padding:10px">Nothing here. Change the filter.</p>';
+  $("list").querySelectorAll(".item").forEach(n => n.onclick = () => show(+n.dataset.k));
+  if (keep) { const k = order.findIndex(i => D.events[i].id === keep); if (k >= 0) cur = k; }
+  markList();
+}
+function markList() {
+  $("list").querySelectorAll(".item").forEach(n => n.classList.toggle("cur", +n.dataset.k === cur));
+  const c = $("list").querySelector(".cur"); if (c) c.scrollIntoView({block: "nearest"});
+}
+$("fShow").onchange = $("fSeq").onchange = e => { e.target.blur(); buildList(); show(Math.min(cur, order.length - 1)); };
+
+let loopOn = true, evZoom = false, speeds = [0.5, 0.25, 1], spI = 0, lastSeq = null;
+function show(k) {
+  if (!order.length) return;
+  cur = Math.max(0, Math.min(k, order.length - 1));
+  const e = ev(), s = st(e), sq = seqs[e.seq];
+  $("facts").innerHTML = `<span class="big">${e.id}</span>
+    <span><b>Sequence</b>${e.seq} (${sq.condition})</span><span><b>Class</b>${e.cls}</span>
+    <span><b>Direction</b>${e.dir} = <span class="big">${dirText(e)}</span></span>
+    <span><b>Line</b>${sq.line_axis} = ${sq.line_value} ± ${sq.deadband}</span>
+    <span><b>Time</b>${e.t} s</span><span><b>Coordinate</b>${e.coord}</span>
+    <span><b>Priority</b>${e.priority}${e.flags ? " · " + e.flags : ""}</span>
+    <span><b>Visibility</b>${e.vis ?? "–"}</span><span><b>Gap</b>${e.gap ?? "–"} fr</span>
+    <span class="help" style="margin:0">${cur + 1} / ${order.length} in list</span>
+    ${e.protected ? '<span class="warn">Pre-excluded in source – read only</span>' : ""}`;
+  $("panel").src = "/" + e.panel;
+  const src = `/review_work/review_tool/videos/${e.seq}-boundary-review.mp4`;
+  const v = $("evVid");
+  if (!D.videos_ready[e.seq]) $("evNote").innerHTML = '<span class="warn">Video copy still converting – reload the page in a minute.</span>';
+  else $("evNote").textContent = "";
+  if (!v.src.endsWith(src)) v.src = src;
+  setVidBox($("evInner"), $("evWrap"), e.seq);
+  // vehicles (MVI_) move fast and are easy to follow: start at 1x; crowds (MOT) at 0.5x. S still cycles.
+  if (e.seq !== lastSeq) { spI = e.seq.startsWith("MVI") ? 2 : 0; lastSeq = e.seq; }
+  v.playbackRate = speeds[spI];
+  v.currentTime = Math.max(0, e.t - 2);
+  v.play().catch(() => {});
+  $("notes").value = s.notes || "";
+  $("cTime").value = s.ctime ?? ""; $("cCoord").value = s.ccoord ?? ""; $("cDir").value = s.cdir || "";
+  $("corr").classList.toggle("on", !!(s.ctime || s.ccoord || s.cdir));
+  [["bA", "accept"], ["bR", "reject"], ["bX", "exclude"]].forEach(([b, d]) => { $(b).classList.toggle("on", dec(e) === d); $(b).disabled = e.protected; });
+  $("notes").disabled = e.protected;
+  evZoom = false; zoom($("evInner"), false);
+  markList();
+}
+function setVidBox(inner, wrap, seq) {
+  const [w, h] = seq === "MOT20-03" ? [586, 440] : [960, 540];
+  inner.style.aspectRatio = `${w} / ${h}`;
+  wrap.style.maxWidth = `calc(46vh * ${w / h})`;
+}
+function decide(d) {
+  const e = ev(); if (e.protected) return;
+  const s = st(e);
+  if (!S.reviewer) { alert("Type your name in Reviewer (top right) first."); $("reviewer").focus(); return; }
+  s.decision = d; s.by = S.reviewer;  // per-row reviewer: a second person can continue
+  if (d !== "accept") { s.ctime = s.ccoord = s.cdir = ""; $("corr").classList.remove("on"); }
+  save();
+  [["bA", "accept"], ["bR", "reject"], ["bX", "exclude"]].forEach(([b, x]) => $(b).classList.toggle("on", d === x));
+  refreshItem();
+  if (d === "accept" && !$("corr").classList.contains("on")) next();
+}
+function refreshItem() {
+  const n = $("list").querySelector(`.item[data-k="${cur}"]`), e = ev(), d = dec(e);
+  if (!n) return;
+  n.querySelectorAll(".badge:not(.b-high)").forEach(b => b.remove());
+  if (d) n.insertAdjacentHTML("beforeend", `<span class="badge b-${d}">${d}</span>`);
+}
+function next() {
+  const s = st(ev());
+  if ((s.decision === "reject" || s.decision === "exclude") && !(s.notes || "").trim()) { alert("Reject / exclude needs a note. Press a number key 1–8, or N to type one."); $("notes").focus(); return; }
+  if ($("fShow").value === "pending") {
+    const id = ev().id; buildList();
+    const k = order.findIndex(i => !dec(D.events[i]) && D.events[i].id !== id);
+    if (k < 0) { show(0); alert("No pending events left in this list."); return; }
+    return show(k);
+  }
+  show(cur + 1);
+}
+function addNote(i) {
+  const e = ev(); if (e.protected) return;
+  const s = st(e), first = !(s.notes || "").trim();
+  s.notes = s.notes ? s.notes + "; " + NOTES[i] : NOTES[i];
+  $("notes").value = s.notes; save();
+  // R/X then one number key = done: first quick note on a reject/exclude moves on
+  if (first && (s.decision === "reject" || s.decision === "exclude")) next();
+}
+$("notes").oninput = () => { st(ev()).notes = $("notes").value; save(); };
+["cTime", "cCoord", "cDir"].forEach(id => $(id).oninput = $(id).onchange = () => {
+  const s = st(ev()); s.ctime = $("cTime").value.trim(); s.ccoord = $("cCoord").value.trim(); s.cdir = $("cDir").value; save();
+});
+$("bA").onclick = () => decide("accept"); $("bR").onclick = () => decide("reject"); $("bX").onclick = () => decide("exclude");
+$("bC").onclick = () => $("corr").classList.toggle("on");
+$("bClear").onclick = () => { const e = ev(); if (e.protected) return; delete S.events[e.id]; save(); show(cur); refreshItem(); };
+$("bNext").onclick = next; $("bPrev").onclick = () => show(cur - 1);
+$("cUseT").onclick = () => { $("cTime").value = $("evVid").currentTime.toFixed(2); $("cTime").oninput(); };
+$("evCan").onclick = ev2 => {
+  if (!$("corr").classList.contains("on")) return;
+  const e = ev(), p = canvasPoint($("evCan"), ev2), sq = seqs[e.seq];
+  $("cCoord").value = (sq.line_axis === "y" ? p.x : p.y).toFixed(1); $("cCoord").oninput();
+};
+function canvasPoint(c, e) {
+  const r = c.getBoundingClientRect();
+  return {x: (e.clientX - r.left) / r.width * c.width, y: (e.clientY - r.top) / r.height * c.height};
+}
+function zoom(inner, on, x, y, W, H) {
+  inner.style.transform = on ? "scale(2.5)" : "";
+  if (on) inner.style.transformOrigin = `${x / W * 100}% ${y / H * 100}%`;
+}
+
+// draw deadband + candidate rings on a canvas in video pixel space
+function drawBase(c, v, seq) {
+  const sq = seqs[seq], W = v.videoWidth || 960, H = v.videoHeight || 540;
+  if (c.width !== W) { c.width = W; c.height = H; }
+  const g = c.getContext("2d"); g.clearRect(0, 0, W, H);
+  g.setLineDash([8, 6]); g.lineWidth = 1.5; g.strokeStyle = "rgba(255,255,255,.75)";
+  for (const o of [-sq.deadband, sq.deadband]) {
+    g.beginPath();
+    if (sq.line_axis === "y") { g.moveTo(0, sq.line_value + o); g.lineTo(W, sq.line_value + o); }
+    else { g.moveTo(sq.line_value + o, 0); g.lineTo(sq.line_value + o, H); }
+    g.stroke();
+  }
+  g.setLineDash([]);
+  return g;
+}
+const pt = (seq, coord) => seqs[seq].line_axis === "y" ? [coord, seqs[seq].line_value] : [seqs[seq].line_value, coord];
+function ring(g, x, y, col, a, label) {
+  g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = 3;
+  g.beginPath(); g.arc(x, y, 16, 0, 7); g.stroke();
+  if (label) { g.font = "bold 14px system-ui"; g.fillStyle = col; g.fillText(label, x + 19, y - 10); }
+  g.globalAlpha = 1;
+}
+const COL = {accept: "#3fb37f", reject: "#e5534b", exclude: "#d4a72c"};
+function tick() {
+  if ($("v-events").classList.contains("on") && order.length) {
+    const v = $("evVid"), e = ev();
+    if (loopOn && !v.paused && v.currentTime > e.t + 2) v.currentTime = Math.max(0, e.t - 2);
+    const g = drawBase($("evCan"), v, e.seq), dt = v.currentTime - e.t, [x, y] = pt(e.seq, +e.coord);
+    ring(g, x, y, Math.abs(dt) < 0.08 ? "#ffffff" : "#5aa9ff", Math.abs(dt) < 0.3 ? 1 : 0.45);
+    const s = S.events[e.id];
+    if (s && s.ccoord !== "" && s.ccoord != null && s.ccoord !== undefined && !isNaN(+s.ccoord) && s.ccoord !== "") { const [cx, cy] = pt(e.seq, +s.ccoord); ring(g, cx, cy, "#b07cff", .9, "corrected"); }
+    $("evTime").textContent = `video ${v.currentTime.toFixed(2)} s · crossing ${dt >= 0 ? "+" : ""}${dt.toFixed(2)} s · frame ${Math.floor(v.currentTime * fps(e.seq) + 1e-3) + 1} · speed ${v.playbackRate}× · loop ${loopOn ? "on" : "off"}`;
+  }
+  if ($("v-scan").classList.contains("on") && scanSeq) scanTick();
+  requestAnimationFrame(tick);
+}
+
+// ---------- scan ----------
+let scanSeq = null, sZoom = false;
+function scanList() {
+  const f = $("list");
+  f.innerHTML = D.scans.map(s => {
+    const sc = S.scans[s.seq] || {}, wins = D.windows.filter(w => w.seq === s.seq);
+    const wb = wins.map(w => { const d = (S.windows[w.key] || {}).decision; return `<span class="badge ${d ? "b-" + d : ""}">${w.start}–${w.end}s</span>`; }).join("");
+    return `<div class="item ${s.seq === scanSeq ? "cur" : ""}" data-s="${s.seq}"><span class="id">${s.seq}<br>${wb}</span>${sc.complete === "yes" ? '<span class="badge b-yes">scanned</span>' : `<span class="badge">${cov(s.seq)}%</span>`}</div>`;
+  }).join("");
+  f.querySelectorAll(".item").forEach(n => n.onclick = () => openScan(n.dataset.s));
+}
+function cov(seq) {
+  const sc = S.scans[seq] || {}, v = $("sVid"), n = Math.ceil(durations[seq] || 0);
+  if (!n) return (sc.complete === "yes" ? 100 : 0);
+  return Math.round(100 * new Set(sc.bins || []).size / n);
+}
+const durations = {};
+function openScan(seq) {
+  scanSeq = seq;
+  const s = D.scans.find(x => x.seq === seq), sq = seqs[seq], sc = S.scans[seq] ??= {bins: [], notes: ""};
+  sc.bins ??= [];
+  $("sFacts").innerHTML = `<span class="big">${seq}</span><span><b>Condition</b>${sq.condition}</span><span><b>Line</b>${sq.line_axis} = ${sq.line_value} ± ${sq.deadband}</span><span><b>Class</b>${seq.startsWith("MOT") ? "person" : "vehicle"}</span><span><b>Candidates</b>${D.events.filter(e => e.seq === seq).length}</span>${D.ignored[seq] ? '<span class="warn">Has ignored regions (hatched) – crossings inside them are not added</span>' : ""}${D.videos_ready[seq] ? "" : '<span class="warn">Video copy still converting – reload in a minute</span>'}`;
+  const v = $("sVid"); v.src = `/review_work/review_tool/videos/${seq}-boundary-review.mp4`;
+  setVidBox($("sInner"), $("sWrap"), seq);
+  v.onloadedmetadata = () => { durations[seq] = v.duration; $("sSeek").max = v.duration; drawCov(); };
+  $("sNotes").value = sc.notes || "";
+  $("sWindows").innerHTML = D.windows.filter(w => w.seq === seq).map(w => {
+    const d = (S.windows[w.key] || {}).decision;
+    return `<span>Window ${w.start}–${w.end} s:</span><button data-w="${w.key}" data-a="play">▶ Play window</button>
+      <button data-w="${w.key}" data-a="checked" class="${d === "checked" ? "d on" : ""}">Nothing missing</button>
+      <button data-w="${w.key}" data-a="missing_found" class="${d === "missing_found" ? "d on" : ""}">Missing found</button>`;
+  }).join("<br>") || '<span class="help" style="margin:0">No sampled window in this video – just do the full scan.</span>';
+  $("sWindows").querySelectorAll("button").forEach(b => b.onclick = () => winAct(b.dataset.w, b.dataset.a));
+  sZoom = false; zoom($("sInner"), false);
+  scanList();
+}
+let winStop = null;
+function winAct(key, a) {
+  const w = D.windows.find(x => x.key === key), v = $("sVid");
+  if (a === "play") { v.currentTime = w.start; winStop = w.end; v.playbackRate = 0.5; v.play(); return; }
+  if (!S.reviewer) { alert("Type your name in Reviewer first."); return; }
+  if (a === "missing_found" && !S.missed.some(m => m.seq === w.seq && +m.t >= w.start - 0.5 && +m.t <= w.end + 0.5))
+    alert("Now click each missed object on the video to log it (its time must be inside this window).");
+  const notes = a === "missing_found" ? S.missed.filter(m => m.seq === w.seq && +m.t >= w.start && +m.t <= w.end).map(m => `${m.id} at ${m.t}s`).join("; ") : "";
+  S.windows[key] = {decision: a, notes, by: S.reviewer};
+  save(); openScan(w.seq);
+}
+function scanTick() {
+  const v = $("sVid"), seq = scanSeq, sc = S.scans[seq];
+  if (winStop != null && v.currentTime >= winStop) { v.pause(); winStop = null; }
+  if (!v.paused) { const b = Math.floor(v.currentTime); if (!sc.bins.includes(b)) { sc.bins.push(b); if (sc.bins.length % 5 === 0) save(); drawCov(); } }
+  const g = drawBase($("sCan"), v, seq), t = v.currentTime;
+  (D.ignored[seq] || []).forEach(r => { g.fillStyle = "rgba(255,255,255,.12)"; g.fillRect(r.left, r.top, r.width, r.height); });
+  D.events.filter(e => e.seq === seq && Math.abs(e.t - t) < 0.7).forEach(e => {
+    const [x, y] = pt(seq, +e.coord), d = dec(e);
+    ring(g, x, y, COL[d] || "#c9d1d9", 1 - Math.abs(e.t - t), e.id.split(":")[1]);
+  });
+  S.missed.filter(m => m.seq === seq && Math.abs(+m.t - t) < 0.7).forEach(m => { const [x, y] = pt(seq, +m.coord); ring(g, x, y, "#b07cff", 1, "missed"); });
+  $("sTime").textContent = `${t.toFixed(2)} / ${(v.duration || 0).toFixed(1)} s · frame ${Math.floor(t * fps(seq) + 1e-3) + 1}`;
+  if (document.activeElement !== $("sSeek")) $("sSeek").value = t;
+  $("sPlay").innerHTML = v.paused ? "<kbd>Space</kbd> Play" : "<kbd>Space</kbd> Pause";
+  $("sSpeed").textContent = v.playbackRate + "×";
+}
+function drawCov() {
+  const n = Math.ceil(durations[scanSeq] || 0), sc = S.scans[scanSeq], set = new Set(sc.bins);
+  $("sCov").innerHTML = Array.from({length: n}, (_, i) => `<i class="${set.has(i) ? "y" : ""}"></i>`).join("");
+  const p = cov(scanSeq);
+  $("sCovTxt").textContent = sc.complete === "yes" ? "Marked complete." : `Watched ${p}% of the video. Button unlocks at 98%.`;
+  $("sDone").disabled = p < 98 && sc.complete !== "yes";
+  $("sDone").textContent = sc.complete === "yes" ? "Undo scan complete" : "Mark full scan complete";
+}
+$("sSeek").oninput = () => { $("sVid").currentTime = +$("sSeek").value; };
+$("sPlay").onclick = () => { const v = $("sVid"); v.paused ? v.play() : v.pause(); };
+$("sDone").onclick = () => {
+  const sc = S.scans[scanSeq];
+  if (!S.reviewer) { alert("Type your name in Reviewer first."); return; }
+  sc.complete = sc.complete === "yes" ? "" : "yes"; sc.by = S.reviewer;
+  if (sc.complete && !sc.notes) { sc.notes = "full playback with candidate overlay"; $("sNotes").value = sc.notes; }
+  save(); drawCov(); scanList();
+};
+$("sNotes").oninput = () => { S.scans[scanSeq].notes = $("sNotes").value; save(); };
+$("sCan").onclick = e => {
+  const v = $("sVid"); v.pause();
+  const p = canvasPoint($("sCan"), e), sq = seqs[scanSeq];
+  $("mSeq").value = scanSeq; $("mT").value = v.currentTime.toFixed(2);
+  $("mCoord").value = (sq.line_axis === "y" ? p.x : p.y).toFixed(1);
+  $("mCls").value = scanSeq.startsWith("MOT") ? "person" : "vehicle";
+  $("mDir").value = ""; $("mNotes").value = "";
+  $("mD1").textContent = sq.line_axis === "y" ? "-1 to 1 (top → bottom)" : "-1 to 1 (left → right)";
+  $("mD2").textContent = sq.line_axis === "y" ? "1 to -1 (bottom → top)" : "1 to -1 (right → left)";
+  $("mModal").classList.add("on"); $("mDir").focus();
+};
+$("mCancel").onclick = () => $("mModal").classList.remove("on");
+$("mSave").onclick = () => {
+  if (!$("mDir").value || !$("mNotes").value.trim()) { alert("Pick a direction and write a short evidence note."); return; }
+  const seq = $("mSeq").value, n = S.missed.filter(m => m.seq === seq).length;
+  let i = n + 1, id; do { id = `manual-${seq}-${String(i++).padStart(3, "0")}`; } while (S.missed.some(m => m.id === id));
+  S.missed.push({id, seq, t: +$("mT").value, coord: +$("mCoord").value, cls: $("mCls").value, dir: $("mDir").value, notes: $("mNotes").value.trim(), by: S.reviewer});
+  $("mModal").classList.remove("on"); save();
+};
+
+// ---------- missed tab ----------
+function missedTab() {
+  $("mBody").innerHTML = S.missed.map((m, i) => `<tr><td>${m.id}</td><td>${m.seq}</td><td><a href="#" data-go="${i}">${m.t}</a></td>
+    <td><input size="6" data-i="${i}" data-k="coord" value="${m.coord}"></td><td>${m.cls}</td>
+    <td><select data-i="${i}" data-k="dir"><option ${m.dir === "-1 to 1" ? "selected" : ""}>-1 to 1</option><option ${m.dir === "1 to -1" ? "selected" : ""}>1 to -1</option></select></td>
+    <td><input size="40" data-i="${i}" data-k="notes" value="${(m.notes || "").replace(/"/g, "&quot;")}"></td><td><button data-del="${i}">Delete</button></td></tr>`).join("")
+    || '<tr><td colspan="8" class="help">None logged yet.</td></tr>';
+  $("mBody").querySelectorAll("[data-k]").forEach(n => n.oninput = n.onchange = () => { S.missed[n.dataset.i][n.dataset.k] = n.dataset.k === "coord" ? +n.value : n.value; save(); });
+  $("mBody").querySelectorAll("[data-del]").forEach(n => n.onclick = () => { if (confirm("Delete this missed event?")) { S.missed.splice(+n.dataset.del, 1); save(); missedTab(); } });
+  $("mBody").querySelectorAll("[data-go]").forEach(n => n.onclick = ev2 => { ev2.preventDefault(); const m = S.missed[+n.dataset.go]; tab("scan"); openScan(m.seq); $("sVid").currentTime = Math.max(0, m.t - 1); });
+}
+
+// ---------- finish ----------
+function remaining() {
+  const ev = D.events.filter(e => !e.protected && !dec(e)).length;
+  const w = D.windows.filter(w => !(S.windows[w.key] || {}).decision).length;
+  const sc = D.scans.filter(s => (S.scans[s.seq] || {}).complete !== "yes").length;
+  return {ev, w, sc};
+}
+function counts() {
+  if (!D) return;
+  const r = remaining();
+  $("cEv").textContent = `${r.ev} left`; $("cScan").textContent = `${r.w + r.sc} left`; $("cMiss").textContent = S.missed.length;
+}
+function finish(serverProblems) {
+  const r = remaining(), done = D.events.filter(e => !e.protected && dec(e));
+  const c = k => done.filter(e => dec(e) === k).length;
+  const probs = [];
+  D.events.forEach(e => { const s = S.events[e.id] || {}; if (!e.protected && (s.decision === "reject" || s.decision === "exclude") && !(s.notes || "").trim()) probs.push(`${e.id}: ${s.decision} needs a note`); });
+  if (!S.reviewer) probs.push("Reviewer name missing (top right)");
+  (serverProblems || []).forEach(p => probs.includes(p) || probs.push(p));
+  const scanned = D.scans.filter(s => (S.scans[s.seq] || {}).complete === "yes").map(s => s.seq);
+  const names = [...new Set([...Object.values(S.events), ...Object.values(S.windows), ...Object.values(S.scans), ...S.missed].filter(x => x.decision || x.complete || x.id).map(x => x.by || S.reviewer).filter(Boolean))];
+  const msg = `Group: A + B + C. Reviewer(s): ${names.join(", ") || S.reviewer || "?"}.
+Event decisions: ${done.length}/211 (accept ${c("accept")}, reject ${c("reject")}, exclude ${c("exclude")}); 17 source exclusions untouched.
+Sampled windows: ${10 - r.w}/10. Full video scans complete: ${scanned.length}/9 (${scanned.join(", ") || "none"}).
+Missed events added: ${S.missed.length}.
+Second review: not done. High-priority, reject, exclude and corrected rows still need an independent second reviewer.
+Unresolved: ${r.ev + r.w + r.sc ? `${r.ev} events, ${r.w} windows, ${r.sc} scans still open` : "none"}.`;
+  $("fin").innerHTML = `<h2>Where you are</h2>
+    <p class="big">${r.ev} event decisions · ${r.w} windows · ${r.sc} full scans left</p>
+    <h3>Problems ${probs.length ? "" : '<span class="ok">– none</span>'}</h3><ul>${probs.map(p => `<li class="warn">${p}</li>`).join("")}</ul>
+    <h3>Last steps</h3><ol><li>Close the workbook in Excel if it is open.</li><li>Press <b>Save to Excel</b> (top right). A backup of the old workbook goes to <code>review_work/review_tool/backups/</code> first.</li>
+    <li>Open the workbook and check <b>Start here</b> shows 0 remaining.</li><li>Send the .xlsx to the coordinator with this message:</li></ol>
+    <pre id="msg">${msg}</pre><button id="copyMsg">Copy message</button>`;
+  $("copyMsg").onclick = () => navigator.clipboard.writeText(msg);
+}
+
+// ---------- tabs / keys ----------
+function tab(v) {
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
+  $("evVid").pause(); $("sVid").pause();
+  $("side").style.display = v === "events" || v === "scan" ? "" : "none";
+  $("side").querySelector(".filters").style.display = v === "events" ? "" : "none";
+  if (v === "events") { buildList(); show(cur); }
+  if (v === "scan") { if (!scanSeq) openScan(D.scans[0].seq); else scanList(); }
+  if (v === "missed") missedTab();
+  if (v === "finish") finish();
+  counts();
+}
+document.querySelectorAll(".tab").forEach(b => b.onclick = () => tab(b.dataset.v));
+document.addEventListener("keydown", e => {
+  const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  if (e.key === "Escape") { document.activeElement.blur(); $("mModal").classList.remove("on"); return; }
+  if ($("mModal").classList.contains("on")) { if (e.key === "Enter") $("mSave").click(); return; }
+  if (typing) { if (e.key === "Enter" && document.activeElement.id === "notes" && !e.shiftKey) { e.preventDefault(); document.activeElement.blur(); next(); } return; }
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
+  if (e.key.toLowerCase() === "h") { $("rules").classList.toggle("on"); return; }
+  const k = e.key.toLowerCase();
+  if ($("v-events").classList.contains("on")) {
+    const v = $("evVid"), q = ev(); if (!q) return;
+    const f = 1 / fps(q.seq);
+    const act = {a: () => decide("accept"), r: () => decide("reject"), x: () => decide("exclude"), c: () => $("bC").click(), n: () => $("notes").focus(),
+      j: next, enter: next, k: () => show(cur - 1), " ": () => v.paused ? v.play() : v.pause(),
+      ",": () => { v.pause(); v.currentTime -= f; }, ".": () => { v.pause(); v.currentTime += f; },
+      s: () => { spI = (spI + 1) % speeds.length; v.playbackRate = speeds[spI]; }, l: () => loopOn = !loopOn,
+      g: () => { v.pause(); v.currentTime = q.t; }, t: () => { $("corr").classList.add("on"); $("cUseT").click(); },
+      z: () => { evZoom = !evZoom; const [x, y] = pt(q.seq, +q.coord); zoom($("evInner"), evZoom, x, y, v.videoWidth || 960, v.videoHeight || 540); }}[k];
+    if (act) { e.preventDefault(); act(); return; }
+    if (/^[1-8]$/.test(k)) { e.preventDefault(); addNote(+k - 1); }
+  } else if ($("v-scan").classList.contains("on") && scanSeq) {
+    const v = $("sVid"), f = 1 / fps(scanSeq), sq = seqs[scanSeq];
+    const act = {" ": () => v.paused ? v.play() : v.pause(), arrowleft: () => v.currentTime -= 2, arrowright: () => v.currentTime += 2,
+      ",": () => { v.pause(); v.currentTime -= f; }, ".": () => { v.pause(); v.currentTime += f; },
+      s: () => { const r = [1, 0.5, 1.5, 2]; v.playbackRate = r[(r.indexOf(v.playbackRate) + 1) % r.length]; },
+      z: () => { sZoom = !sZoom; const W = v.videoWidth || 960, H = v.videoHeight || 540; const [x, y] = sq.line_axis === "y" ? [W / 2, sq.line_value] : [sq.line_value, H / 2]; zoom($("sInner"), sZoom, x, y, W, H); }}[k];
+    if (act) { e.preventDefault(); act(); }
+  }
+});
+load().then(() => requestAnimationFrame(tick)).catch(err => document.body.innerHTML = `<p style="padding:20px">Could not load data: ${err}. Is the server running?</p>`);
+</script>
+</body>
+</html>
